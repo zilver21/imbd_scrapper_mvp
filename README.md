@@ -3,6 +3,18 @@
 Proyecto de scraping que obtiene información del **Top 250 de IMDb** y la almacena en **MySQL** con una relación **N:N para actores**.  
 Además, genera un **CSV paralelo** con los mismos datos.
 
+Se tomaron solo los primeros 50, se optó por conseguir el listado, tomar el URL, nombre y ranking del listado, y el resto de los campos de la vista de detalle
+en la vista de detalle, además del uso del html obtenido por el response de scrapy, se hizo un híbrido con BeautifulSoup para obtener los datos faltantes
+es decir Metascore y la duración que son generados por JS por lo tanto no detectados por scrapy.. 
+
+Esto se pudo hacer con selenium pero en las indicaciones mencionaba no usarlo, así que por eso se optó por esta opción híbrida..
+
+Aqui en el repo están el resto de los entregables.. 
+
+Script SQL y CSV
+
+![alt text](image.png)
+
 ---
 
 ## 🚀 Funcionalidades
