@@ -5,6 +5,9 @@
 
 import random
 from scrapy import signals
+import logging
+
+logger = logging.getLogger(__name__)
 
 # useful for handling different item types with a single interface
 from itemadapter import ItemAdapter
@@ -110,3 +113,24 @@ class RandomUserAgentMiddleware:
 
     def process_request(self, request, spider):
         request.headers['User-Agent'] = random.choice(self.USER_AGENTS)
+
+
+class RotatingProxyMiddleware:
+    def __init__(self):
+        # Lista de proxies simulada, puede ser real (IP:PORT)
+        self.proxies = [
+            "http://proxy1:8000",
+            "http://proxy2:8000",
+            "http://proxy3:8000"
+        ]
+
+    def process_request(self, request, spider):
+        proxy = random.choice(self.proxies)
+        request.meta['proxy'] = proxy
+        logger.info(f"🌐 Usando proxy {proxy} para {request.url}")
+
+    def process_exception(self, request, exception, spider):
+        logger.warning(f"⚠️ Error con {request.meta.get('proxy')} → {exception}, reintentando...")
+        # Forzar retry automático
+        request.dont_filter = True
+        return request

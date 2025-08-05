@@ -6,7 +6,7 @@ CREATE DATABASE imdb CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE imdb;
 
 -- =========================================
--- 1️⃣ Tablas principales
+-- Tablas principales
 -- =========================================
 
 CREATE TABLE IF NOT EXISTS peliculas(
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS peliculas_actores(
 );
 
 -- =========================================
--- 2️⃣ Índices recomendados
+-- Indices esperados
 -- =========================================
 
 -- Para consultas por año y década
@@ -45,7 +45,7 @@ CREATE INDEX idx_peliculas_calificacion ON peliculas(calificacion);
 -- Para relaciones N:N ya tenemos la PK compuesta
 
 -- =========================================
--- 3️⃣ Vista de películas con actores
+-- Vista de películas con actores
 -- =========================================
 
 CREATE OR REPLACE VIEW vista_peliculas_actores AS
@@ -61,7 +61,7 @@ JOIN peliculas_actores pa ON p.id = pa.pelicula_id
 JOIN actores a ON pa.actor_id = a.id;
 
 -- =========================================
--- 4️⃣ Consultas avanzadas
+-- Consultas avanzadas
 -- =========================================
 
 -- 4.1: Top 5 películas más largas por década
@@ -106,7 +106,7 @@ WHERE metascore IS NOT NULL
 ORDER BY diferencia_pct DESC;
 
 -- =========================================
--- 5️⃣ Procedimiento almacenado para carga incremental
+-- Procedimiento almacenado para carga incremental
 -- =========================================
 DELIMITER $$
 

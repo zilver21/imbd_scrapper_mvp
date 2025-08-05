@@ -46,9 +46,14 @@ DOWNLOAD_DELAY = 1
 
 # Enable or disable downloader middlewares
 # See https://docs.scrapy.org/en/latest/topics/downloader-middleware.html
+
+# Si tuvieramos proxies reales tendríamos que descomentar esta parte para hacer uso del middleware
 #DOWNLOADER_MIDDLEWARES = {
-#    "imdb_scrapper_mvp.middlewares.ImdbScrapperMvpDownloaderMiddleware": 543,
+#    'imdb_scrapper_mvp.middlewares.RotatingProxyMiddleware': 350,
+#    'scrapy.downloadermiddlewares.retry.RetryMiddleware': 550,
 #}
+#RETRY_TIMES = 3
+
 
 # Enable or disable extensions
 # See https://docs.scrapy.org/en/latest/topics/extensions.html
@@ -93,5 +98,5 @@ FEEDS = {
     },
 }
 
-LOG_FILE = 'imdb_scrapper_mvp/logs/scrapy.log'
+LOG_FILE = 'imdb_scrapper_mvp/logs/scrapy_con_proxy.log'
 LOG_LEVEL = 'INFO'
