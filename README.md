@@ -86,14 +86,16 @@ scrapy_imdb_mvp/
 │   │   └── top_movies.py
 │   ├── pipelines.py
 │   ├── DAO.py
-│   ├── utils/
-│   │   ├── headers.py
-│   │   └── parsers.py
+│   ├── factories.py
+│   ├── items.py
+│   ├── middlewares.py
 │   ├── logs/
 │   │   └── scrapy.log
 │   └── settings.py
 ├── data/
 │   └── output.csv
+├── sql_folder/
+│   └── sql_batch.sql
 ├── .env
 ├── .gitignore
 ├── requirements.txt
@@ -112,4 +114,5 @@ scrapy_imdb_mvp/
   - Exportación a CSV
   - Logging y manejo de errores
   - Patrones de diseño DAO y Factory
+  - SQL con creación de tablas y consultas requeridas
 
