@@ -1,0 +1,31 @@
+# Entorno virtual
+venv/
+.env
+
+# Scrapy cache y logs
+.scrapy/
+*.log
+
+# Datos generados
+data/*.csv
+data/*.json
+data/*.jl
+
+# Archivos temporales
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Archivos de compilación Cython
+*.c
+*.cpp
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Configuración local
+*.sqlite
+*.db
+*.pid

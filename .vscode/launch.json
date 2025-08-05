@@ -1,0 +1,16 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Scrapy: top_movies",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/venv/bin/scrapy",
+            "args": [
+                "crawl",
+                "top_movies",
+            ],
+            "console": "integratedTerminal"
+        }
+    ]
+}
